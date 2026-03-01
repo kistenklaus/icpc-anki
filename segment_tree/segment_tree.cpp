@@ -1,6 +1,6 @@
-
-
 #include <bit>
+#include <algorithm>
+#include <cassert>
 #include <cstdint>
 #include <vector>
 
@@ -37,6 +37,7 @@ static void update(uint64_t i, int d) {
 
 int main() {
   uint64_t n = 4;
+  assert(n >= 2);
   size = std::bit_ceil(n);
   data.resize(2 * size - 1, 0);
   build();

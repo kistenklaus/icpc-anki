@@ -1,7 +1,7 @@
 
+#include <algorithm>
 #include <bit>
 #include <cstdint>
-#include <algorithm>
 #include <vector>
 
 struct Node {
@@ -34,8 +34,8 @@ static void push_lazy(uint64_t i, size_t n) {
   data[i].tag = 0;
 }
 
-static void pull(uint32_t i) {
-  data[i].v = combine(data[i*2+1].v, data[i*2+2].v);
+static void pull(uint64_t i) {
+  data[i].v = combine(data[i * 2 + 1].v, data[i * 2 + 2].v);
 }
 
 static void build() {
@@ -44,7 +44,7 @@ static void build() {
   }
 }
 
-static int range_query(uint64_t l, uint64_t r, uint64_t nl = 0, 
+static int range_query(uint64_t l, uint64_t r, uint64_t nl = 0,
                        uint64_t nr = size, uint64_t i = 0) {
   if (l >= r) {
     return 0;
